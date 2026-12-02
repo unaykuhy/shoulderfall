@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<meta name="theme-color" content="#08111a"><meta name="description" content="Shoulderfall — Hold the line from behind the shoulder.">
+<title>SHOULDERFALL — Last Light at the Gate</title>
+<link rel="stylesheet" href="src/style.css">
+</head>
+<body>
+<main id="game-shell">
+  <canvas id="world" aria-label="Shoulderfall game arena"></canvas>
+  <div class="grain"></div><div class="vignette"></div>
+  <header class="hud top-hud" id="hud" hidden>
+    <section class="survival panel"><div class="label-row"><span class="eyebrow">WARDEN RYN</span><span class="lives" id="lives">LIVES <b>03</b></span></div><div class="meter health"><i id="hpbar"></i></div><div class="meter shield"><i id="shieldbar"></i></div><div class="stats"><span>VITALS <b id="hptext">100</b></span><span>SHIELD <b id="shieldtext">60</b></span></div></section>
+    <section class="score-panel"><div class="eyebrow">FIELD SCORE</div><div class="score" id="score">000000</div><div class="combo" id="combo">COMBO <b>x1</b></div></section>
+    <section class="wave-panel panel"><div class="label-row"><span class="eyebrow">CURRENT OPERATION</span><span class="wave" id="wave">WAVE 01</span></div><div class="wave-track"><i id="wavebar"></i></div><div class="stats"><span>HOSTILES <b id="hostiles">00</b></span><span id="wave-name">THE OUTER RING</span></div></section>
+  </header>
+  <div id="boss-hud" class="boss-hud" hidden><div class="boss-name"><span>☠ GATEBREAKER</span><span id="boss-hp-label">1000 / 1000</span></div><div class="boss-track"><i id="bossbar"></i></div></div>
+  <div id="toast" class="toast" hidden></div>
+  <div class="reticle" id="reticle" hidden><i></i><b></b></div>
+  <footer class="hud bottom-hud" id="bottom-hud" hidden>
+    <section class="ability-stack"><div class="ability"><span class="keycap">SHIFT</span><div><small>EVASIVE DASH</small><div class="cool-track"><i id="dashbar"></i></div></div><b id="dash-state">READY</b></div><div class="ability"><span class="keycap">E</span><div><small>PHOTON BOMB</small><div class="cool-track bomb"><i id="bombbar"></i></div></div><b id="bomb-state">READY</b></div></section>
+    <section class="weapons"><button class="weapon active" data-weapon="0"><span class="weapon-no">01</span><span class="weapon-name">PULSE RIFLE</span><span class="weapon-ammo" id="ammo0">∞</span><span class="weapon-caption">AUTO · ENERGY</span></button><button class="weapon" data-weapon="1"><span class="weapon-no">02</span><span class="weapon-name">SCATTER</span><span class="weapon-ammo" id="ammo1">06 <i>/ 30</i></span><span class="weapon-caption">BURST · CLOSE</span></button><button class="weapon" data-weapon="2"><span class="weapon-no">03</span><span class="weapon-name">SIDEARM</span><span class="weapon-ammo" id="ammo2">12 <i>/ 48</i></span><span class="weapon-caption">SEMI · PRECISE</span></button></section>
+    <section class="objective panel"><div class="eyebrow">OBJECTIVE</div><strong id="objective">HOLD THE PLAZA</strong><span id="objective-sub">ELIMINATE ALL HOSTILES</span></section>
+  </footer>
+  <section id="overlay" class="overlay menu-screen">
+    <div class="menu-backdrop"></div><div class="menu-content">
+      <div class="brand-mark"><span class="mark">S</span><span>WARDEN DIVISION <i>· FIELD ARCHIVE 09</i></span></div>
+      <p class="kicker">THE LAST DEFENSE OF A FALLEN CITY</p><h1>SHOULDER<span>FALL</span></h1>
+      <p class="tagline">Hold the line from<br><em>behind the shoulder.</em></p>
+      <div class="rule"></div><p class="intro">The gate is breached. The city is quiet.<br>One Warden remains between the dark and dawn.</p>
+      <div class="menu-actions"><button id="start-btn" class="primary">START OPERATION <span>↗</span></button><button id="how-btn" class="secondary">HOW TO PLAY</button><button id="best-btn" class="secondary">BEST SCORE <b id="best-score">000000</b></button></div>
+      <div class="menu-foot"><span>PLAZA GERBANG · SECTOR 04</span><span>WARDEN RYN <b>● ONLINE</b></span></div>
+    </div><div class="menu-art"><div class="sun"></div><div class="moonline"></div><div class="art-gate"><i></i><i></i><i></i><i></i></div><div class="art-figure"><i></i><b></b></div><div class="art-copy">STAND<br>YOUR<br>GROUND<span>04 / 10</span></div></div>
+  </section>
+  <section id="how-overlay" class="overlay modal" hidden><div class="modal-card"><button class="close" data-close>×</button><p class="eyebrow">FIELD MANUAL / 01</p><h2>HOW TO PLAY</h2><p class="modal-lead">Keep the plaza clear. Stay mobile. Make every shot count.</p><div class="controls-grid"><div><kbd>W A S D</kbd><span>Move through the arena</span></div><div><kbd>MOUSE</kbd><span>Aim and fire · left click</span></div><div><kbd>SHIFT</kbd><span>Dash · evade incoming attacks</span></div><div><kbd>E</kbd><span>Photon bomb · clear nearby threats</span></div><div><kbd>1 / 2 / 3</kbd><span>Switch weapon · R reload</span></div><div><kbd>ESC / P</kbd><span>Pause · M mute audio</span></div></div><div class="modal-note">SURVIVE TEN WAVES · ELIMINATE THE FINAL BOSS</div><button class="primary modal-start" data-close>UNDERSTOOD <span>↗</span></button></div></section>
+  <section id="pause-overlay" class="overlay modal" hidden><div class="modal-card compact"><p class="eyebrow">OPERATION SUSPENDED</p><h2>HOLD POSITION</h2><p class="modal-lead">The dead don't pause. They'll be waiting.</p><button id="resume-btn" class="primary">RESUME OPERATION <span>↗</span></button><p class="hint">PRESS ESC OR P TO RESUME</p></div></section>
+  <section id="end-overlay" class="overlay modal" hidden><div class="modal-card compact end-card"><div class="end-icon" id="end-icon">✦</div><p class="eyebrow" id="end-kicker">OPERATION COMPLETE</p><h2 id="end-title">THE LINE HOLDS</h2><p class="modal-lead" id="end-copy">Dawn belongs to the living.</p><div class="final-score"><span>FINAL SCORE</span><b id="final-score">000000</b></div><div class="end-stats"><span>WAVE REACHED <b id="final-wave">10</b></span><span>HOSTILES CLEARED <b id="final-kills">00</b></span></div><button id="redeploy-btn" class="primary">REDEPLOY <span>↻</span></button><p class="hint">PRESS R TO RESTART · ESC TO MENU</p></div></section>
+  <div class="screen-flash" id="screen-flash"></div><div class="damage-flash" id="damage-flash"></div><div class="pause-chip" id="pause-chip" hidden>Ⅱ &nbsp; PAUSED</div>
+</main>
+<script type="module" src="src/main.js"></script>
+</body></html>
