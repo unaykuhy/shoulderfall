@@ -1,9 +1,10 @@
 import { createHash } from 'node:crypto';
 import { readdirSync, readFileSync, statSync } from 'node:fs';
-import { join, relative, sep } from 'node:path';
+import { dirname, join, relative, sep } from 'node:path';
+import { fileURLToPath } from 'node:url';
 
 // Deterministic source inventory for the offline game; omit timestamps and generated randomness.
-const root = join(process.cwd(), 'game');
+const root = join(dirname(fileURLToPath(import.meta.url)), 'game');
 const files = [];
 function visit(dir) {
   for (const name of readdirSync(dir).sort()) {
